@@ -1,6 +1,6 @@
 FROM golang:1.26-alpine3.23 AS builder
 
-ARG XRAY_VER='v26.3.27'
+ARG XRAY_VER='v26.11.9'
 
 RUN apk add --no-cache bash git build-base curl
 

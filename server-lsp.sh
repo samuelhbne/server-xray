@@ -80,6 +80,9 @@ if [ -n "${acceptProxyProtocol}" ]; then
     inbound=$(echo $inbound| jq -c '.streamSettings.sockopt += {"acceptProxyProtocol":true}')
 fi
 
+# Trust the X-Forwarded-For of the nginx front, which always sets X-Real-IP
+inbound=$(echo $inbound| jq -c '.streamSettings.sockopt += {"trustedXForwardedFor":["X-Real-IP"]}')
+
 # Network settings
 inbound=$(echo $inbound| jq -c --arg webpath "${webpath}" '.streamSettings += {"network":"splithttp","splithttpSettings":{"path":$webpath}}')
 
