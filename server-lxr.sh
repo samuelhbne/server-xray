@@ -2,8 +2,7 @@
 
 usage() {
     >&2 echo -e "VLESS-XHTTP-REALITY server builder"
-    >&2 echo -e "Usage: server-lxr <w=webpath>,<d=dest.com>,<prv=yy>,[pub=xx],[shortId=zz],<p=listen-port>,<u=id0>,<u=id1>...,[proxy_acpt]"
-    >&2 echo -e "Fallback format: fallback=[host]<:port>[:/path] Like: 'baidu.com:443:/path', ':1443:/path', ':1443'"
+    >&2 echo -e "Usage: server-lxr <w=webpath>,<d=dest.com>,<prv=yy>,[pub=xx],[shortId=<hex>],<p=listen-port>,<u=id0>,<u=id1>...,[proxy_acpt]"
     >&2 echo -e "User format: user|u=<uid>[:level:email]"
 }
 
@@ -35,6 +34,9 @@ do
             ;;
         u|user)
             xuser+=("${kv[1]}")
+            ;;
+        w|wpath)
+            webpath="${kv[1]}"
             ;;
     esac
 done
@@ -92,7 +94,7 @@ if [ -n "${acceptProxyProtocol}" ]; then
 fi
 
 # Network settings
-inbound=$(echo $inbound| jq -c '.streamSettings += {"network":"xhttp","xhttpSettings":{"path":$webpath}}')
+inbound=$(echo $inbound| jq -c --arg webpath "${webpath}" '.streamSettings += {"network":"xhttp","xhttpSettings":{"path":$webpath}}')
 
 # Security settings
 inbound=$(echo $inbound| jq -c '.streamSettings += {"security":"reality"}')
