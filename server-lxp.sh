@@ -18,9 +18,6 @@ do
         f|fallback)
             fallback+=("${kv[1]}")
             ;;
-        flow)
-            flow="${kv[1]}"
-            ;;
         p|port)
             port="${kv[1]}"
             ;;
