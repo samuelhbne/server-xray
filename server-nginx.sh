@@ -10,6 +10,8 @@ usage() {
     >&2 echo "    --ng-server   <c=cert-home-dir,d=domain0.com,d=domain1.com>[,p=443][,q=443],[proxy_acpt]"
     >&2 echo "    --st-map      <sni=domain.com,ups=127.0.0.1:10443>"
     >&2 echo "    --st-server   [p=443],[proxy_pass]"
+    >&2 echo "Examples: REALITY in front: stream takes TCP 443, nginx https moves to 10443, QUIC stays on UDP 443"
+    >&2 echo "server-nginx --st-server proxy_pass,p=443 --ng-server proxy_acpt,p=10443,q=443,d=example.com"
 }
 
 TEMP=$(getopt -o m:n:p:s:x: --long ng-server:,ng-proxy:,st-server:,st-map: -n "$0" -- "$@")
