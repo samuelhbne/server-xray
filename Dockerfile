@@ -50,6 +50,7 @@ COPY server-lwp.sh      /server-lwp.sh
 COPY server-lwt.sh      /server-lwt.sh
 
 COPY server-lxp.sh      /server-lxp.sh
+COPY server-lxr.sh      /server-lxr.sh
 COPY server-lxt.sh      /server-lxt.sh
 
 COPY server-mtt.sh      /server-mtt.sh
