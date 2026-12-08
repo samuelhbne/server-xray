@@ -5,6 +5,6 @@
         grpc_send_timeout    1071906480m;
         grpc_pass            grpc://HOST:PORT;
         grpc_set_header      Host $host;
-        grpc_set_header      X-Real-IP $remote_addr;
-        grpc_set_header      X-Forwarded-For $remote_addr;
+        grpc_set_header      X-Real-IP $client_addr;
+        grpc_set_header      X-Forwarded-For $client_addr;
     }

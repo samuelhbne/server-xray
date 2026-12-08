@@ -5,10 +5,10 @@ STREAM_TPL="nginx-stream.tpl"
 NGCONF="/etc/nginx/nginx.conf"
 
 usage() {
-    >&2 echo "server-nginx --ng-server <c=certhome,d=domain>[,p=443] --ng-proxy <p=xport,l=location,n=grpc|ws|splt>[,h=127.0.0.1]"
-    >&2 echo "    --ng-proxy    <p=port-backend,l=location-path,n=grpc|ws|splt>[,h=127.0.0.1][,d=host-domain]"
-    >&2 echo "    --ng-server   <c=cert-home-dir,d=domain0.com,d=domain1.com>[,p=443],[proxy_acpt]"
-    >&2 echo "    --st-map      <sni=domain.com,ups=127.0.0.1:8443>"
+    >&2 echo "server-nginx --ng-server <c=certhome,d=domain>[,p=443][,q=443] --ng-proxy <p=xport,l=location,n=grpc|ws|splt>[,h=127.0.0.1]"
+    >&2 echo "    --ng-proxy    <p=port-backend,l=location-path,n=grpc|ws|splt|xhttp>[,h=127.0.0.1][,d=host-domain]"
+    >&2 echo "    --ng-server   <c=cert-home-dir,d=domain0.com,d=domain1.com>[,p=443][,q=443],[proxy_acpt]"
+    >&2 echo "    --st-map      <sni=domain.com,ups=127.0.0.1:10443>"
     >&2 echo "    --st-server   [p=443],[proxy_pass]"
 }
 
@@ -165,6 +165,7 @@ do
     if [ -z "${port}" ]; then port=443; fi
     if [ -z "${qport}" ]; then qport=443; fi
     if ! [ "${port}" -eq "${port}" ] 2>/dev/null; then >&2 echo -e "Port number must be numeric. \n"; exit 1; fi
+    if ! [ "${qport}" -eq "${qport}" ] 2>/dev/null; then >&2 echo -e " QUIC-port number must be numeric. \n"; exit 1; fi
 
     # Generating default site config for every --ngserver invocation
     # to avoid domain name leaking against bot probing.
@@ -194,8 +195,6 @@ do
         # Applying proxy log format instead of main format when --ng-server proxy_pass was set
         if [ -n "${NGPROTOCOL}" ]; then
             sed -i '/access_log/s/main/proxy/' "${site_domain}.conf"
-            sed -i 's/remote_addr/proxy_protocol_addr/g' "${site_domain}.conf"
-            sed -i 's/proxy_add_x_forwarded_for/proxy_protocol_addr/g' "${site_domain}.conf"
         fi
         echo "Generated /etc/nginx/conf.d/${site_domain}.conf ====>"
         cat "/etc/nginx/conf.d/${site_domain}.conf"

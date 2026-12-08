@@ -32,7 +32,9 @@ COPY nginx-stream.tpl   /etc/nginx/conf.d/
 COPY nginx-proxy.tpl    /etc/nginx/conf.d/
 COPY nginx-grpc.tpl     /etc/nginx/conf.d/
 COPY nginx-ws.tpl       /etc/nginx/conf.d/
+COPY nginx-xhttp.tpl    /etc/nginx/conf.d/
 COPY proxy-log-fmt.tpl  /etc/nginx/conf.d/000-proxy-log-fmt.conf
+COPY client-addr.tpl    /etc/nginx/conf.d/000-client-addr.conf
 
 COPY server-lgp.sh      /server-lgp.sh
 COPY server-lgr.sh      /server-lgr.sh
