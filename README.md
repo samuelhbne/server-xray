@@ -88,26 +88,29 @@ $ curl -sSx socks5h://127.0.0.1:1080 https://checkip.amazonaws.com
 $ docker run --rm samuelhbne/server-xray
 server-xray <server-options>
     --lgp  <VLESS-GRPC-PLN option>        [proxy_acpt],p=11443,u=id1,u=id2...,s=svcname
-    --lgr  <VLESS-GRPC-RLTY option>       [proxy_acpt],p=12443,u=id1,u=id2...,s=svcname,d=dest.com,pub=xx,prv=yy[,shortId=ab]
+    --lgr  <VLESS-GRPC-RLTY option>       [proxy_acpt],p=12443,u=id1,u=id2...,s=svcname,d=dest.com,pub=xx,prv=yy[,shortId=<hex>]
     --lgt  <VLESS-GRPC-TLS option>        [proxy_acpt],p=13443,u=id1,u=id2...,s=svcname,d=domain.com
     --lsp  <VLESS-SPLT-PLN option>        [proxy_acpt],p=14443,u=id1,u=id2...,w=/webpath
-    --lst  <VLESS-SPLT-TLS option>        [proxy_acpt],p=16443,u=id1,u=id2...,w=/webpath,d=domain.com
-    --ltr  <VLESS-TCP-RLTY option>        [proxy_acpt],p=17443,u=id1,u=id2...,d=dest.com,pub=xx,prv=yy[,shortId=ab],[xtls]
-    --ltrx <VLESS-TCP-RLTY-XTLS option>   [proxy_acpt],p=17443,u=id1,u=id2...,d=dest.com,pub=xx,prv=yy[,shortId=ab]
-    --ltt  <VLESS-TCP-TLS option>         [proxy_acpt],p=18443,u=id1,u=id2...,d=domain.com,[xtls]
-    --lttx <VLESS-TCP-TLS-XTLS option>    [proxy_acpt],p=18443,u=id1,u=id2...,d=domain.com
-    --lwp  <VLESS-WS-PLN option>          [proxy_acpt],p=19443,u=id1,u=id2...,w=/wskpath
-    --lwt  <VLESS-WS-TLS option>          [proxy_acpt],p=22443,u=id1,u=id2...,w=/wskpath,d=domain.com
-    --mtt  <VMESS-TCP-TLS option>         [proxy_acpt],p=23443,u=id1,u=id2...,d=domain.com
-    --mwp  <VMESS-WS-PLN option>          [proxy_acpt],p=24443,u=id1,u=id2...,w=/wskpath
-    --mwt  <VMESS-WS-TLS option>          [proxy_acpt],p=25443,u=id1,u=id2...,w=/wskpath,d=domain.com
-    --ttt  <TROJAN-TCP-TLS option>        [proxy_acpt],p=26443,u=pw1,u=pw2...,d=domain.com
-    --twp  <TROJAN-WS-PLN option>         [proxy_acpt],p=27443,u=pw1,u=pw2...,w=/wskpath
-    --twt  <TROJAN-WS-TLS option>         [proxy_acpt],p=28443,u=pw1,u=pw2...,w=/wskpath,d=domain.com
-    --ng-server <nginx-server-options>    [proxy_acpt],p=8443,d=domain0.com,d=domain1.com...
-    --ng-proxy  <nginx-proxy-options>     d=domain0.com,d=domain1.com,p=port-backend,l=location,n=ws|grpc|splt
+    --lst  <VLESS-SPLT-TLS option>        [proxy_acpt],p=15443,u=id1,u=id2...,w=/webpath,d=domain.com
+    --ltr  <VLESS-TCP-RLTY option>        [proxy_acpt],p=16443,u=id1,u=id2...,d=dest.com,pub=xx,prv=yy[,shortId=<hex>][,xtls]
+    --ltrx <VLESS-TCP-RLTY-XTLS option>   [proxy_acpt],p=17443,u=id1,u=id2...,d=dest.com,pub=xx,prv=yy[,shortId=<hex>]
+    --ltt  <VLESS-TCP-TLS option>         [proxy_acpt],p=18443,u=id1,u=id2...,d=domain.com[,xtls]
+    --lttx <VLESS-TCP-TLS-XTLS option>    [proxy_acpt],p=19443,u=id1,u=id2...,d=domain.com
+    --lwp  <VLESS-WS-PLN option>          [proxy_acpt],p=20443,u=id1,u=id2...,w=/wskpath
+    --lwt  <VLESS-WS-TLS option>          [proxy_acpt],p=21443,u=id1,u=id2...,w=/wskpath,d=domain.com
+    --lxp  <VLESS-XHTTP-PLN option>       [proxy_acpt],p=22443,u=id1,u=id2...,w=/webpath
+    --lxt  <VLESS-XHTTP-TLS option>       [proxy_acpt],p=23443,u=id1,u=id2...,w=/webpath,d=domain.com
+    --lxr  <VLESS-XHTTP-RLTY option>      [proxy_acpt],p=24443,u=id1,u=id2...,w=/webpath,d=dest.com,pub=xx,prv=yy[,shortId=<hex>]
+    --mtt  <VMESS-TCP-TLS option>         [proxy_acpt],p=25443,u=id1,u=id2...,d=domain.com
+    --mwp  <VMESS-WS-PLN option>          [proxy_acpt],p=26443,u=id1,u=id2...,w=/wskpath
+    --mwt  <VMESS-WS-TLS option>          [proxy_acpt],p=27443,u=id1,u=id2...,w=/wskpath,d=domain.com
+    --ttt  <TROJAN-TCP-TLS option>        [proxy_acpt],p=28443,u=pw1,u=pw2...,d=domain.com
+    --twp  <TROJAN-WS-PLN option>         [proxy_acpt],p=29443,u=pw1,u=pw2...,w=/wskpath
+    --twt  <TROJAN-WS-TLS option>         [proxy_acpt],p=30443,u=pw1,u=pw2...,w=/wskpath,d=domain.com
+    --ng-server <nginx-server-options>    [proxy_acpt],[p=443],[q=443],d=domain0.com,d=domain1.com...
+    --ng-proxy  <nginx-proxy-options>     d=domain0.com,d=domain1.com,p=port-backend,l=location,n=ws|grpc|splt|xhttp
     --st-server <stream-port-number>      [proxy_pass],p=443
-    --st-map    <stream-map-options>      sni=domain.com,ups=127.0.0.1:8443
+    --st-map    <stream-map-options>      sni=domain.com,ups=127.0.0.1:10443
     --domain-block <domain-rule>          Add a domain rule for routing block, like geosite:category-ads-all
     --ip-block  <ip-rule>                 Add a ip-addr rule for routing block, like geoip:private
     --cn-block                            Add routing rules to avoid domains and IPs located in China being proxied
