@@ -99,8 +99,8 @@ server-xray <server-options>
     --lwp  <VLESS-WS-PLN option>          [proxy_acpt],p=20443,u=id1,u=id2...,w=/wskpath
     --lwt  <VLESS-WS-TLS option>          [proxy_acpt],p=21443,u=id1,u=id2...,w=/wskpath,d=domain.com
     --lxp  <VLESS-XHTTP-PLN option>       [proxy_acpt],p=22443,u=id1,u=id2...,w=/webpath
-    --lxt  <VLESS-XHTTP-TLS option>       [proxy_acpt],p=23443,u=id1,u=id2...,w=/webpath,d=domain.com
     --lxr  <VLESS-XHTTP-RLTY option>      [proxy_acpt],p=24443,u=id1,u=id2...,w=/webpath,d=dest.com,pub=xx,prv=yy[,shortId=<hex>]
+    --lxt  <VLESS-XHTTP-TLS option>       [proxy_acpt],p=23443,u=id1,u=id2...,w=/webpath,d=domain.com
     --mtt  <VMESS-TCP-TLS option>         [proxy_acpt],p=25443,u=id1,u=id2...,d=domain.com
     --mwp  <VMESS-WS-PLN option>          [proxy_acpt],p=26443,u=id1,u=id2...,w=/wskpath
     --mwt  <VMESS-WS-TLS option>          [proxy_acpt],p=27443,u=id1,u=id2...,w=/wskpath,d=domain.com
