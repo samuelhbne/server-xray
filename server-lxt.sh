@@ -2,7 +2,7 @@
 
 usage() {
     >&2 echo -e "VLESS-XHTTP-TLS server builder"
-    >&2 echo -e "Usage: server-lxt <w=webpath>,<c=certhome-dir>,<d=domain.com>,<p=listen-port>,<u=id0>,<u=id1>...,[proxy_acpt],[fallback=host:port:path],[xtls]"
+    >&2 echo -e "Usage: server-lxt <w=webpath>,<c=certhome-dir>,<d=domain.com>,<p=listen-port>,<u=id0>,<u=id1>...,[proxy_acpt],[fallback=host:port:path]"
     >&2 echo -e "Fallback format: fallback=[host]<:port>[:/path] Like: 'baidu.com:443:/path', ':1443:/path', ':1443'"
     >&2 echo -e "User format: user|u=<uid>[:level:email]"
 }
@@ -35,9 +35,6 @@ do
             ;;
         w|wpath)
             webpath="${kv[1]}"
-            ;;
-        xtls)
-            flow="xtls-rprx-vision"
             ;;
     esac
 done
@@ -86,7 +83,7 @@ do
     unset IFS
     if [ -z "${uid}" ]; then >&2 echo -e "Incorrect user format: $user\n"; usage; exit 1; fi
     if [ -z "${level}" ]; then level=0; fi
-    if [ -z "${email}" ]; then email="${uid}@lst.$domain"; fi
+    if [ -z "${email}" ]; then email="${uid}@lxt.$domain"; fi
     inbound=$(echo $inbound| jq -c --arg uid "${uid}" --arg flow "${flow}" --arg level "${level}" --arg email "${email}" \
     '.settings.clients += [{"id":$uid,"level":($level|tonumber),"email":$email,"flow":$flow}]')
 done

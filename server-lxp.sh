@@ -70,7 +70,7 @@ do
     unset IFS
     if [ -z "${uid}" ]; then >&2 echo -e "Incorrect user format: $user\n"; usage; exit 1; fi
     if [ -z "${level}" ]; then level=0; fi
-    if [ -z "${email}" ]; then email="${uid}@lsp.$domain"; fi
+    if [ -z "${email}" ]; then email="${uid}@lxp.$domain"; fi
     inbound=$(echo $inbound| jq -c --arg uid "${uid}" --arg flow "${flow}" --arg level "${level}" --arg email "${email}" \
     '.settings.clients += [{"id":$uid,"level":($level|tonumber),"email":$email,"flow":$flow}]')
 done

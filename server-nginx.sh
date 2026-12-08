@@ -131,7 +131,7 @@ fi
 # Generating Nginx site server configurations.
 for ngsvr in "${NGSVR[@]}"
 do
-    unset certhome NGPROTOCOL
+    unset certhome NGPROTOCOL qport
     # removing site default config file if any. 
     rm -rf /etc/nginx/conf.d/00_default_*.conf
     IFS=',' read -ra options <<< "$ngsvr"
@@ -163,6 +163,7 @@ do
     if [ -z "${certhome}" ]; then echo -e "Error: Nginx certhome undefined.\n"; usage; exit 1; fi
     if [ "${#SITEDOMAINS[@]}" -eq 0 ]; then echo -e "Error: Nginx site domain undefined.\n"; usage; exit 1; fi
     if [ -z "${port}" ]; then port=443; fi
+    if [ -z "${qport}" ]; then qport=443; fi
     if ! [ "${port}" -eq "${port}" ] 2>/dev/null; then >&2 echo -e "Port number must be numeric. \n"; exit 1; fi
 
     # Generating default site config for every --ngserver invocation
