@@ -1,5 +1,6 @@
 server {
-    listen                  NGPORT quic;
+    listen                  QPORT quic;
+    listen                  [::]:QPORT quic;
     listen                  NGPORT ssl NGPROTOCOL;
     listen                  [::]:NGPORT ssl NGPROTOCOL;
     http2                   on;
@@ -8,7 +9,7 @@ server {
     ssl_certificate_key     PRVKEYFILE;
     ssl_protocols           TLSv1.2 TLSv1.3;
     ssl_ciphers             HIGH:!aNULL:!MD5;
-    add_header              Alt-Svc 'h3=":443"; ma=86400';
+    add_header              Alt-Svc 'h3=":QPORT"; ma=86400';
     proxy_set_header        X-Real-IP $remote_addr;
     proxy_set_header        X-Forwarded-For $remote_addr;
 

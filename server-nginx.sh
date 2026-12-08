@@ -153,6 +153,9 @@ do
             proxy_acpt)
                 NGPROTOCOL="proxy_protocol"
                 ;;
+            q|quic)
+                qport="${kv[1]}"
+                ;;
         esac
     done
     unset IFS
@@ -185,6 +188,7 @@ do
         sed -i "s/PRVKEYFILE/${ESC_PRVKEYFILE}/g"   "${site_domain}.conf"
         sed -i "s/NGDOMAIN/${site_domain}/g"        "${site_domain}.conf"
         sed -i "s/NGPORT/${port}/g"                 "${site_domain}.conf"
+        sed -i "s/QPORT/${qport}/g"                 "${site_domain}.conf"
         sed -i "s/NGPROTOCOL/${NGPROTOCOL}/g"       "${site_domain}.conf"
         # Applying proxy log format instead of main format when --ng-server proxy_pass was set
         if [ -n "${NGPROTOCOL}" ]; then
@@ -245,6 +249,9 @@ do
                 ;;
             splt|proxy)
                 sed -i '/#XLOCATION_TAG/r nginx-proxy.tpl' "${xdomain}.conf"
+                ;;
+            xhttp)
+                sed -i '/#XLOCATION_TAG/r nginx-xhttp.tpl' "${xdomain}.conf"
                 ;;
         esac
         ESC_LOCATION=$(printf '%s\n' "${xlocation}" | sed -e 's/[]\/$*.^[]/\\&/g')
