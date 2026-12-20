@@ -47,7 +47,7 @@ $ docker run --name server-reality-xtls -p 443:443 -d samuelhbne/server-xray \
 
 ### 3. VLESS-XHTTP-REALITY server creation
 
-The following command starts a VLESS-TCP-REALITY-XTLS server on port 443.
+The following command starts a VLESS-XHTTP-REALITY server on port 443.
 
 ```shell
 # Generate a x25519 via xray first
