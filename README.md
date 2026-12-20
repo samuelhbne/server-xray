@@ -42,7 +42,25 @@ $ docker stop server-xray; docker rm server-xray
 
 # Create a new VLESS-TCP-REALITY-XTLS server with the private key generated above. Apply yahoo.com as the fake Destination
 $ docker run --name server-reality-xtls -p 443:443 -d samuelhbne/server-xray \
---ltrx p=443,d=yahoo.com,u=myid,shortId=abcd,prv=OGgyKdxoCbtunsvQp4UX7eos7BInETDezsuEHRF-AT4 \
+--ltrx p=443,d=yahoo.com,u=myid,shortId=4321,prv=OGgyKdxoCbtunsvQp4UX7eos7BInETDezsuEHRF-AT4 \
+```
+
+### 3. VLESS-XHTTP-REALITY server creation
+
+The following command starts a VLESS-TCP-REALITY-XTLS server on port 443.
+
+```shell
+# Generate a x25519 via xray first
+$ docker run --rm -it --entrypoint /usr/local/bin/xray samuelhbne/server-xray x25519
+Private key: OGgyKdxoCbtunsvQp4UX7eos7BInETDezsuEHRF-AT4
+Public key: qAaJnTE_zYWNuXuIdlpIfSt5beveuV4PyBaP76WE7jU
+
+# Remove existing server-xray container created by previous command.
+$ docker stop server-xray; docker rm server-xray
+
+# Create a new VLESS-XHTTP-REALITY server with the private key generated above. Apply yahoo.com as the fake Destination
+$ docker run --name server-xhttp-reality -p 443:443 -d samuelhbne/server-xray \
+--lxr p=443,w=/xr,d=yahoo.com,u=myid,shortId=4321,prv=OGgyKdxoCbtunsvQp4UX7eos7BInETDezsuEHRF-AT4 \
 ```
 
 ## How to verify if the xray-server is running properly
